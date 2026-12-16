@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #EFEAE0;
+  --bg-surface: #F8F4EC;
+  --bg-inset: #E5DEC9;
+  --border-hair: #D5CCB9;
+  --border-strong: #B8AD97;
+  --ink: #181614;
+  --ink-soft: #595248;
+  --ink-muted: #72695D;
+  --orange: #E4572E;
+  --orange-hover: #C9441E;
+  --cobalt: #2656E8;
+  --amber: #E59A23;
+  --green: #15803D;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  overscroll-behavior-y: none;
+}
+
+.font-display {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: rgba(228, 87, 46, 0.22);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* === Continuous Motion Graphics GPU Loops === */
+@keyframes floatMascot {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+.mascot-float {
+  animation: floatMascot 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes spinOrbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.orbit-spin {
+  animation: spinOrbit 24s linear infinite;
+  will-change: transform;
+}
+
+@keyframes spinCounter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+.orbit-counter {
+  animation: spinCounter 18s linear infinite;
+  will-change: transform;
+}
+
+@keyframes blobDriftA {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  33% { transform: translate3d(26px, -18px, 0) scale(1.06); }
+  66% { transform: translate3d(-18px, 20px, 0) scale(0.96); }
+}
+@keyframes blobDriftB {
+  0%, 100% { transform: translate3d(0px, 0px, 0) scale(1); }
+  50% { transform: translate3d(-30px, -18px, 0) scale(1.08); }
+}
+.blob-a { animation: blobDriftA 16s ease-in-out infinite; }
+.blob-b { animation: blobDriftB 20s ease-in-out infinite; }
+
+@keyframes tickerLeft {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+@keyframes tickerRight {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0%); }
+}
+.ticker-left {
+  display: flex;
+  width: max-content;
+  animation: tickerLeft 24s linear infinite;
+  will-change: transform;
+}
+.ticker-right {
+  display: flex;
+  width: max-content;
+  animation: tickerRight 30s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ticker-wrap:hover .ticker-left,
+  .ticker-wrap:hover .ticker-right {
+    animation-play-state: paused;
+  }
+
+  .btn-download:hover {
+    background-color: var(--orange-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -6px rgba(228, 87, 46, 0.44);
+  }
+
+  .ep-row:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px -14px rgba(24, 22, 20, 0.2);
+  }
+}
+
+@keyframes playheadSweep {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(920%); }
+}
+.playhead-dot {
+  animation: playheadSweep 5.2s linear infinite;
+  will-change: transform;
+}
+
+@keyframes pulseRing {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.45); opacity: 0.25; }
+}
+.pulse-dot {
+  animation: pulseRing 1.8s var(--ease-out) infinite;
+}
+
+@keyframes sheenSweep {
+  0%, 62% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(270%) skewX(-18deg); }
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-140%) skewX(-18deg);
+  animation: sheenSweep 3.8s var(--ease-in-out) infinite;
+  pointer-events: none;
+}
+
+@keyframes bounceArrow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(2.5px); }
+}
+.icon-bounce {
+  animation: bounceArrow 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-float,
+  .orbit-spin,
+  .orbit-counter,
+  .blob-a,
+  .blob-b,
+  .ticker-left,
+  .ticker-right,
+  .playhead-dot,
+  .pulse-dot,
+  .btn-sheen::after,
+  .icon-bounce {
+    animation: none !important;
+  }
+}

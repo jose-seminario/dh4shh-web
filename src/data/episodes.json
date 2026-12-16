@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ep-01",
+    "episodeNumber": "01",
+    "codeName": "Ep1OptimizePcV2",
+    "title": "Optimiza tu PC para Juegos",
+    "summary": "Quita el freno de mano de Windows · Mouse 1:1, HAGS, TCP/IP y RAM",
+    "status": "available",
+    "version": "v1.0.0",
+    "platform": "Windows",
+    "accent": "orange",
+    "mascot": "confident",
+    "downloadLabel": "Script de optimizador",
+    "downloadUrl": "https://github.com/jose-seminario/Optimize-GamingPC/releases/download/v1.0.0/Optimize-GamingPC.zip",
+    "downloadFilename": "Optimize-GamingPC.zip",
+    "repoUrl": "https://github.com/jose-seminario/Optimize-GamingPC",
+    "releaseUrl": "https://github.com/jose-seminario/Optimize-GamingPC/releases/tag/v1.0.0",
+    "steps": [
+      "Extraer Optimize-GamingPC.zip",
+      "Doble clic en Ejecutar-Optimize-GamingPC.bat",
+      "Reiniciar PC"
+    ],
+    "safetyNote": "Respaldo .reg automático en backup-registro\\ · Sin descargas ocultas"
+  },
+  {
+    "id": "ep-02",
+    "episodeNumber": "02",
+    "codeName": "Ep2Proximo",
+    "title": "Próximo script de episodio",
+    "summary": "Aparecerá aquí automáticamente al publicarse en TikTok",
+    "status": "upcoming",
+    "version": "Pronto",
+    "platform": "Windows",
+    "accent": "cobalt",
+    "mascot": "focused",
+    "downloadLabel": "Próximamente",
+    "downloadUrl": "",
+    "downloadFilename": "",
+    "repoUrl": "https://github.com/jose-seminario",
+    "releaseUrl": "",
+    "steps": [],
+    "safetyNote": "Mismo formato: descarga directa en 1 clic + código abierto en GitHub"
+  },
+  {
+    "id": "ep-03",
+    "episodeNumber": "03",
+    "codeName": "Ep3Planeado",
+    "title": "Recurso futuro del canal",
+    "summary": "Espacio reservado en episodes.json para nuevos videos",
+    "status": "upcoming",
+    "version": "Planeado",
+    "platform": "Windows",
+    "accent": "green",
+    "mascot": "happy",
+    "downloadLabel": "Próximamente",
+    "downloadUrl": "",
+    "downloadFilename": "",
+    "repoUrl": "https://github.com/jose-seminario",
+    "releaseUrl": "",
+    "steps": [],
+    "safetyNote": "Sin acortadores ni publicidad"
+  }
+]
