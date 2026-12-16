@@ -74,7 +74,12 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
                 {isAvailable ? `${episode.version} · Disponible` : episode.version}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#595248] truncate">{episode.summary}</p>
+            <p className="font-mono-tech text-[11px] font-semibold text-[#72695D]">
+              Episodio {Number(episode.episodeNumber)}
+              <span className="font-sans font-normal text-[#595248] hidden sm:inline">
+                {' '}· {episode.summary}
+              </span>
+            </p>
           </div>
 
           <motion.span

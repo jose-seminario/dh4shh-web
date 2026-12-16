@@ -55,7 +55,8 @@ export function App() {
         ep.title.toLowerCase().includes(q) ||
         ep.summary.toLowerCase().includes(q) ||
         ep.codeName.toLowerCase().includes(q) ||
-        `ep ${ep.episodeNumber}`.includes(q);
+        `ep ${ep.episodeNumber}`.includes(q) ||
+        `episodio ${Number(ep.episodeNumber)}`.includes(q);
       return matchesFilter && matchesQuery;
     });
   }, [episodes, filter, query]);

@@ -69,7 +69,10 @@ export function TimelineBar() {
  */
 export function KineticTicker({ availableCount }: { availableCount: number }) {
   const topItems = [
-    { color: '#E4572E', text: `${availableCount} SCRIPT DISPONIBLE` },
+    {
+      color: '#E4572E',
+      text: `${availableCount} ${availableCount === 1 ? 'SCRIPT DISPONIBLE' : 'SCRIPTS DISPONIBLES'}`,
+    },
     { color: '#E59A23', text: 'DESCARGA EN 1 CLIC' },
     { color: '#2656E8', text: '100% OPEN SOURCE' },
     { color: '#22C55E', text: 'SIN ACORTADORES' },
