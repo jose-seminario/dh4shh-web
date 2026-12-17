@@ -32,6 +32,7 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
   const [isOpen, setIsOpen] = useState(false);
   const accent = ACCENT_MAP[episode.accent];
   const isAvailable = episode.status === 'available';
+  const isWebApp = !episode.downloadFilename;
   const panelId = `panel-${episode.id}`;
 
   return (
@@ -98,13 +99,18 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
             <>
               <motion.a
                 href={episode.downloadUrl}
-                download={episode.downloadFilename}
-                onClick={() => onDownloadStart(episode)}
+                {...(isWebApp
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : { download: episode.downloadFilename, onClick: () => onDownloadStart(episode) })}
                 whileTap={{ scale: 0.96 }}
                 transition={{ duration: 0.12, ease: EASE_OUT }}
                 className="no-select btn-download btn-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E4572E] text-white font-semibold text-xs sm:text-sm shadow-sm w-full sm:w-auto"
               >
-                <Download className="icon-bounce w-4 h-4 shrink-0" strokeWidth={2.4} />
+                {isWebApp ? (
+                  <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2.4} />
+                ) : (
+                  <Download className="icon-bounce w-4 h-4 shrink-0" strokeWidth={2.4} />
+                )}
                 <span>{episode.downloadLabel}</span>
               </motion.a>
 
@@ -175,7 +181,7 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[#1F47C7] hover:underline"
                   >
-                    <span>Release {episode.version}</span>
+                    <span>{isWebApp ? 'Abrir web' : `Release ${episode.version}`}</span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}

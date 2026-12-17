@@ -94,7 +94,30 @@
   {
     "id": "ep-05",
     "episodeNumber": "05",
-    "codeName": "Ep5Planeado",
+    "codeName": "PEDEFE",
+    "title": "PEDEFE — Editor de PDF Gratis (Alternativa a Adobe Acrobat)",
+    "summary": "100% en tu navegador (WebAssembly) · Edita texto, OCR offline, une y exporta",
+    "status": "available",
+    "version": "Web App",
+    "platform": "Navegador",
+    "accent": "green",
+    "mascot": "happy",
+    "downloadLabel": "Abrir PEDEFE",
+    "downloadUrl": "https://jose-seminario.github.io/pedefe/",
+    "downloadFilename": "",
+    "repoUrl": "https://github.com/jose-seminario/pedefe",
+    "releaseUrl": "https://jose-seminario.github.io/pedefe/",
+    "steps": [
+      "Abre PEDEFE directo en tu navegador (sin instalar nada)",
+      "Carga tu PDF local (100% privado, no sube archivos)",
+      "Edita, aplica OCR o une páginas y exporta gratis"
+    ],
+    "safetyNote": "Procesamiento local en tu PC (WebAssembly) · Cero servidores y código abierto"
+  },
+  {
+    "id": "ep-06",
+    "episodeNumber": "06",
+    "codeName": "Ep6Planeado",
     "title": "Recurso futuro del canal",
     "summary": "Espacio reservado en episodes.json para nuevos videos",
     "status": "upcoming",
