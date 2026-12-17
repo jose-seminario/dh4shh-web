@@ -34,10 +34,10 @@
     "accent": "cobalt",
     "mascot": "focused",
     "downloadLabel": "Script de hardware",
-    "downloadUrl": "https://github.com/jose-seminario/CheckHardwareLimits/archive/refs/heads/main.zip",
+    "downloadUrl": "https://github.com/jose-seminario/CheckHardwareLimits/releases/download/v1.0.1/CheckHardwareLimits.zip",
     "downloadFilename": "CheckHardwareLimits.zip",
     "repoUrl": "https://github.com/jose-seminario/CheckHardwareLimits",
-    "releaseUrl": "https://github.com/jose-seminario/CheckHardwareLimits/commits/main",
+    "releaseUrl": "https://github.com/jose-seminario/CheckHardwareLimits/releases/tag/v1.0.1",
     "steps": [
       "Extraer CheckHardwareLimits.zip",
       "Doble clic en Ejecutar-CheckHardwareLimits.bat",
