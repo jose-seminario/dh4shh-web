@@ -93,10 +93,24 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
           </motion.span>
         </button>
 
-        {/* Direct 1-click download button + GitHub audit icon right alongside */}
-        <div className="flex items-center gap-2 shrink-0 sm:pl-2">
+        {/* Direct 1-click download / web buttons + GitHub audit icon right alongside */}
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0 sm:pl-2">
           {isAvailable ? (
             <>
+              {episode.webUrl && (
+                <motion.a
+                  href={episode.webUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ duration: 0.12, ease: EASE_OUT }}
+                  className="no-select inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#181614] text-[#F8F4EC] font-semibold text-xs sm:text-sm shadow-sm hover:bg-[#2F2B27] transition-colors flex-1 sm:flex-none whitespace-nowrap"
+                >
+                  <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2.2} />
+                  <span>{episode.webLabel ?? 'Abrir web'}</span>
+                </motion.a>
+              )}
+
               <motion.a
                 href={episode.downloadUrl}
                 {...(isWebApp
@@ -104,7 +118,9 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
                   : { download: episode.downloadFilename, onClick: () => onDownloadStart(episode) })}
                 whileTap={{ scale: 0.96 }}
                 transition={{ duration: 0.12, ease: EASE_OUT }}
-                className="no-select btn-download btn-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E4572E] text-white font-semibold text-xs sm:text-sm shadow-sm w-full sm:w-auto"
+                className={`no-select btn-download btn-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E4572E] text-white font-semibold text-xs sm:text-sm shadow-sm whitespace-nowrap ${
+                  episode.webUrl ? 'flex-1 sm:flex-none' : 'w-full sm:w-auto'
+                }`}
               >
                 {isWebApp ? (
                   <ExternalLink className="w-4 h-4 shrink-0" strokeWidth={2.4} />
@@ -181,7 +197,11 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[#1F47C7] hover:underline"
                   >
-                    <span>{isWebApp ? 'Abrir web' : `Release ${episode.version}`}</span>
+                    <span>
+                      {isWebApp || !episode.releaseUrl.includes('/releases/')
+                        ? 'Abrir web'
+                        : `Release ${episode.version}`}
+                    </span>
                     <ExternalLink className="w-3 h-3" />
                   </a>
                 )}

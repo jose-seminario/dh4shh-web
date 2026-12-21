@@ -16,6 +16,8 @@ export interface Episode {
   downloadLabel: string;
   downloadUrl: string;
   downloadFilename: string;
+  webLabel?: string;
+  webUrl?: string;
   repoUrl: string;
   releaseUrl: string;
   steps: string[];
