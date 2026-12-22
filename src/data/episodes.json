@@ -165,7 +165,30 @@
   {
     "id": "ep-08",
     "episodeNumber": "08",
-    "codeName": "Ep8Planeado",
+    "codeName": "DashGrab",
+    "title": "DashGrab — Descarga Videos, Audio y Fotos sin Anuncios",
+    "summary": "Rust + yt-dlp + gallery-dl + ffmpeg · TikTok, YouTube, X, IG y MP3 320 kbps",
+    "status": "available",
+    "version": "Open Source",
+    "platform": "Web / Rust",
+    "accent": "green",
+    "mascot": "happy",
+    "downloadLabel": "Ver en GitHub",
+    "downloadUrl": "https://github.com/jose-seminario/dashgrab",
+    "downloadFilename": "",
+    "repoUrl": "https://github.com/jose-seminario/dashgrab",
+    "releaseUrl": "",
+    "steps": [
+      "Abre el repositorio DashGrab en GitHub",
+      "Despliégalo gratis en Render Free (Docker) o en local",
+      "Pega el enlace y baja video máximo, carrusel .zip o MP3 320 kbps"
+    ],
+    "safetyNote": "Sin anuncios ni rastreo · Hecho en Rust, ligero (512 MB RAM)"
+  },
+  {
+    "id": "ep-09",
+    "episodeNumber": "09",
+    "codeName": "Ep9Planeado",
     "title": "Recurso futuro del canal",
     "summary": "Espacio reservado en episodes.json para nuevos videos",
     "status": "upcoming",
