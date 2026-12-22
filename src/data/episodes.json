@@ -169,21 +169,21 @@
     "title": "DashGrab — Descarga Videos, Audio y Fotos sin Anuncios",
     "summary": "Rust + yt-dlp + gallery-dl + ffmpeg · TikTok, YouTube, X, IG y MP3 320 kbps",
     "status": "available",
-    "version": "Open Source",
-    "platform": "Web / Rust",
+    "version": "Web App",
+    "platform": "Web",
     "accent": "green",
     "mascot": "happy",
-    "downloadLabel": "Ver en GitHub",
-    "downloadUrl": "https://github.com/jose-seminario/dashgrab",
+    "downloadLabel": "Abrir DashGrab",
+    "downloadUrl": "https://dashgrab.onrender.com/",
     "downloadFilename": "",
     "repoUrl": "https://github.com/jose-seminario/dashgrab",
-    "releaseUrl": "",
+    "releaseUrl": "https://dashgrab.onrender.com/",
     "steps": [
-      "Abre el repositorio DashGrab en GitHub",
-      "Despliégalo gratis en Render Free (Docker) o en local",
-      "Pega el enlace y baja video máximo, carrusel .zip o MP3 320 kbps"
+      "Abre DashGrab directo en tu navegador (sin instalar nada)",
+      "Pega el enlace de TikTok, YouTube, IG, X, Reddit o Pinterest",
+      "Baja video máximo, carrusel .zip o audio MP3 320 kbps"
     ],
-    "safetyNote": "Sin anuncios ni rastreo · Hecho en Rust, ligero (512 MB RAM)"
+    "safetyNote": "Sin anuncios ni rastreo · Hecho en Rust y código abierto en GitHub"
   },
   {
     "id": "ep-09",
