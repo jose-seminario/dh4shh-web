@@ -25,7 +25,7 @@ const ACCENT_MAP: Record<EpisodeAccent, { badgeBg: string; badgeBorder: string; 
 
 interface EpisodeRowProps {
   episode: Episode;
-  onDownloadStart: (episode: Episode) => void;
+  onDownloadStart: (episode: Episode, filename?: string) => void;
 }
 
 export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
@@ -33,6 +33,7 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
   const accent = ACCENT_MAP[episode.accent];
   const isAvailable = episode.status === 'available';
   const isWebApp = !episode.downloadFilename;
+  const hasSecondaryAction = Boolean(episode.webUrl || episode.secondaryDownloadUrl);
   const panelId = `panel-${episode.id}`;
 
   return (
@@ -111,6 +112,20 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
                 </motion.a>
               )}
 
+              {episode.secondaryDownloadUrl && (
+                <motion.a
+                  href={episode.secondaryDownloadUrl}
+                  download={episode.secondaryDownloadFilename || true}
+                  onClick={() => onDownloadStart(episode, episode.secondaryDownloadFilename)}
+                  whileTap={{ scale: 0.96 }}
+                  transition={{ duration: 0.12, ease: EASE_OUT }}
+                  className="no-select inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#181614] text-[#F8F4EC] font-semibold text-xs sm:text-sm shadow-sm hover:bg-[#2F2B27] transition-colors flex-1 sm:flex-none whitespace-nowrap"
+                >
+                  <Download className="w-4 h-4 shrink-0" strokeWidth={2.2} />
+                  <span>{episode.secondaryDownloadLabel ?? 'Descargar APK'}</span>
+                </motion.a>
+              )}
+
               <motion.a
                 href={episode.downloadUrl}
                 {...(isWebApp
@@ -119,7 +134,7 @@ export function EpisodeRow({ episode, onDownloadStart }: EpisodeRowProps) {
                 whileTap={{ scale: 0.96 }}
                 transition={{ duration: 0.12, ease: EASE_OUT }}
                 className={`no-select btn-download btn-sheen relative overflow-hidden inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#E4572E] text-white font-semibold text-xs sm:text-sm shadow-sm whitespace-nowrap ${
-                  episode.webUrl ? 'flex-1 sm:flex-none' : 'w-full sm:w-auto'
+                  hasSecondaryAction ? 'flex-1 sm:flex-none' : 'w-full sm:w-auto'
                 }`}
               >
                 {isWebApp ? (

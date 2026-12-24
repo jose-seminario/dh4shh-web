@@ -61,9 +61,9 @@ export function App() {
     });
   }, [episodes, filter, query]);
 
-  const handleDownloadStart = (ep: Episode) => {
+  const handleDownloadStart = (ep: Episode, filename?: string) => {
     setMood('happy');
-    setToastEpisode(ep.downloadFilename);
+    setToastEpisode(filename || ep.downloadFilename);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     toastTimerRef.current = window.setTimeout(() => setToastEpisode(null), 3200);
   };
