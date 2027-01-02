@@ -191,7 +191,30 @@
   {
     "id": "ep-09",
     "episodeNumber": "09",
-    "codeName": "Ep9Planeado",
+    "codeName": "ClipAsh",
+    "title": "ClipAsh — Graba tus Clips sin Bloat ni Lag",
+    "summary": "Rust + Win32 (~1.6 MB) · Replay buffer en RAM, 0 inyección y audio sincronizado",
+    "status": "available",
+    "version": "v1.0.0",
+    "platform": "Windows",
+    "accent": "orange",
+    "mascot": "confident",
+    "downloadLabel": "Descargar ClipAsh",
+    "downloadUrl": "https://github.com/jose-seminario/ClipAsh/releases/download/V1/clipash.exe",
+    "downloadFilename": "clipash.exe",
+    "repoUrl": "https://github.com/jose-seminario/ClipAsh",
+    "releaseUrl": "https://github.com/jose-seminario/ClipAsh/releases/tag/V1",
+    "steps": [
+      "Ejecuta clipash.exe (sin instalación ni Electron)",
+      "Elige tu calidad nativa (1080p/1440p/4K) y tecla de clip",
+      "Juega tranquilo: el búfer vive en RAM y no desgasta tu SSD"
+    ],
+    "safetyNote": "Cero telemetría, cero cuentas y sin inyección DLL · Código abierto en Rust"
+  },
+  {
+    "id": "ep-10",
+    "episodeNumber": "10",
+    "codeName": "Ep10Planeado",
     "title": "Recurso futuro del canal",
     "summary": "Espacio reservado en episodes.json para nuevos videos",
     "status": "upcoming",
